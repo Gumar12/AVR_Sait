@@ -45,7 +45,7 @@
   .nav-actions { display: flex; align-items: center; gap: 10px; }
   .nav-whatsapp { width: 42px; height: 42px; border-radius: 8px; background: #25D366; color: var(--surface); display: grid; place-items: center; text-decoration: none; transition: all 0.2s; flex-shrink: 0; }
   .nav-whatsapp:hover { background: #128C7E; transform: translateY(-1px); }
-  .nav-whatsapp svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .nav-whatsapp svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .nav-cta { background: var(--brand-navy); color: var(--surface); padding: 10px 20px; border: none; border-radius: 6px; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: background 0.2s; }
   .nav-cta:hover { background: var(--accent); }
   @media (max-width: 768px) { .nav-links { display: none; } .nav-inner { gap: 12px; } .nav-actions { gap: 8px; } .nav-cta { padding: 10px 14px; } }
