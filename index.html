@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVR Верификатор — автоматическая сверка АВР со сметой</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-mark">A</div>
+      AVR Верификатор
+    </div>
+    <ul class="nav-links">
+      <li><a href="#how">Как работает</a></li>
+      <li><a href="#features">Функционал</a></li>
+      <li><a href="#roi">Калькулятор</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="nav-whatsapp" href="https://wa.me/77713222892" target="_blank" rel="noopener" aria-label="Связаться в WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/>
+          <path d="M9.4 8.2c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.6 1.5c.1.3.1.5-.1.7l-.4.5c.7 1.2 1.7 2.1 3 2.7l.5-.6c.2-.2.4-.3.7-.2l1.5.7c.3.1.4.3.4.6v.4c0 .5-.3.9-.8 1.1-.5.2-1.2.3-2.2-.1-2.6-.9-4.6-2.8-5.5-5.3-.4-1-.3-1.6.1-2z"/>
+        </svg>
+      </a>
+      <button class="nav-cta" onclick="openModal()">Запросить демо</button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-meta reveal">
+      <span class="hero-meta-dot"></span>
+      <span>QAZAQSTAN · СТРОИТЕЛЬНЫЙ ПТО · B2B SAAS</span>
+    </div>
+    <h1 class="reveal delay-1">
+      Автоматическая верификация <em>АВР со сметой</em> — за минуты, а не дни
+    </h1>
+    <p class="hero-sub reveal delay-2">
+      Платформа для <strong>ПТО, заказчиков и технадзора</strong>: снижает количество ошибок при сверке актов и многократно сокращает время проверки. Работает с нормативной базой РК.
+    </p>
+    <div class="hero-ctas reveal delay-3">
+      <button class="btn btn-primary" onclick="openModal()">
+        Запросить демо
+        <span class="btn-arrow">→</span>
+      </button>
+      <button class="btn btn-secondary" onclick="document.getElementById('roi').scrollIntoView()">
+        Посчитать выгоду
+      </button>
+    </div>
+
+    <!-- HERO STAT ROW: ЗАМЕНИТЕ ЦИФРЫ НА РЕАЛЬНЫЕ ДАННЫЕ С ПИЛОТА -->
+    <div class="stat-row reveal delay-4">
+      <div class="stat-cell">
+        <div class="stat-num"><span class="stat-arrow">↓</span> 95%</div>
+        <div class="stat-label">Времени на сверку</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">12 мин</div>
+        <div class="stat-label">Одна сверка</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Покрытие позиций</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="problem">
+  <div class="container">
+    <div class="section-tag">01 · Проблема</div>
+    <h2 class="section-title">Ручная сверка АВР со сметой — это <em>дни работы</em> и риск дорогих ошибок</h2>
+    <p class="section-lead">
+      Сметчики и инженеры ПТО до сих пор сверяют объёмы и расценки вручную. Несоответствие в одной позиции на крупном объекте может стоить миллионы тенге, а единого инструмента под казахстанские нормативы попросту нет.
+    </p>
+
+    <div class="problem-grid">
+      <div class="problem-item">
+        <div class="problem-item-num">•</div>
+        <div class="problem-item-stat">3–5<span class="unit">дней</span></div>
+        <p>На ручную сверку АВР с большой сметой по крупному объекту. Времени на анализ расхождений уже не остаётся.</p>
+      </div>
+      <div class="problem-item">
+        <div class="problem-item-num">•</div>
+        <div class="problem-item-stat">15%<span class="unit">ошибок</span></div>
+        <p>Среднее количество расхождений в объёмах и расценках при ручной сверке. Часть из них уходит в оплату незамеченной.</p>
+      </div>
+      <div class="problem-item">
+        <div class="problem-item-num">•</div>
+        <div class="problem-item-stat">0<span class="unit">инструментов</span></div>
+        <p>Готовых решений под СН РК, ЭСН РК, ресурсный метод и форматы е-Құрылыс на казахстанском рынке нет.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ИНТЕРФЕЙС-МОКАП -->
+<section class="ui-preview">
+  <div class="container">
+    <div class="section-tag">02 · Интерфейс</div>
+    <h2 class="section-title">Так выглядит <em>работа</em> в системе</h2>
+    <p class="section-lead">Загрузите сметы и акты — система автоматически сопоставит позиции, найдёт расхождения по объёмам и ценам и сформирует отчёт об ошибках в один клик.</p>
+
+    <div class="ui-window">
+      <div class="ui-titlebar">
+        <div class="ui-dots"><span class="ui-dot r"></span><span class="ui-dot y"></span><span class="ui-dot g"></span></div>
+        <div class="ui-url">АВР Верификатор · Создание накопителя</div>
+        <div style="width: 60px;"></div>
+      </div>
+
+      <!-- App header -->
+      <div class="ui-appbar">
+        <div class="ui-appbar-brand">
+          <div class="ui-appbar-logo">A</div>
+          <span class="ui-appbar-title">АВР Верификатор</span>
+        </div>
+        <div class="ui-appbar-meta">
+          <span class="ui-status-pill"><span class="ui-status-dot"></span>Лицензия активна</span>
+          <span class="ui-icon-btn" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M3 21v-5h5"/></svg>
+          </span>
+        </div>
+      </div>
+
+      <div class="ui-app">
+        <!-- Sidebar -->
+        <aside class="ui-sidebar">
+          <div class="ui-tab active">
+            <span class="ui-tab-ico">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+            </span>
+            Создать накопитель
+          </div>
+          <div class="ui-tab">
+            <span class="ui-tab-ico">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7"/><path d="M5 21h14a2 2 0 0 0 2-2v-9"/><path d="M3 5v14a2 2 0 0 0 2 2h9"/><path d="M9 14h6M12 11v6"/></svg>
+            </span>
+            Добавить АВР
+          </div>
+
+          <div class="ui-side-divider"></div>
+
+          <div class="ui-side-section">
+            <span class="ui-side-section-label">Мои накопители</span>
+            <span class="ui-tab-ico" style="color:var(--text-muted);">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            </span>
+          </div>
+
+          <div class="ui-side-list">
+            <div class="ui-registry-item active">
+              <div class="ui-registry-name">Куракты — реконструкция ТС</div>
+              <div class="ui-registry-meta">обновлён 28 апр</div>
+            </div>
+            <div class="ui-registry-item">
+              <div class="ui-registry-name">Школа №14, кап. ремонт</div>
+              <div class="ui-registry-meta">обновлён 24 апр</div>
+            </div>
+            <div class="ui-registry-item">
+              <div class="ui-registry-name">Котельная Сарыарка</div>
+              <div class="ui-registry-meta">обновлён 17 апр</div>
+            </div>
+            <div class="ui-registry-item">
+              <div class="ui-registry-name">Водовод Талдыкорган</div>
+              <div class="ui-registry-meta">обновлён 09 апр</div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="ui-main">
+          <div class="ui-page-head">
+            <div>
+              <h1 class="ui-page-title">Создание нового накопителя</h1>
+              <p class="ui-page-sub">Сформируйте единый отчёт на основе проектных смет и актов выполненных работ.</p>
+            </div>
+            <button class="ui-btn">
+              <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+              Сбросить
+            </button>
+          </div>
+
+          <!-- Dropzones -->
+          <div class="ui-dropzones">
+            <div class="ui-dropzone filled">
+              <div class="ui-dz-ico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>
+              </div>
+              <div class="ui-dz-title">Сметы</div>
+              <div class="ui-dz-hint">Excel или PDF · перетащите или кликните</div>
+            </div>
+            <div class="ui-dropzone filled">
+              <div class="ui-dz-ico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </div>
+              <div class="ui-dz-title">АВР</div>
+              <div class="ui-dz-hint">Excel или PDF · перетащите или кликните</div>
+            </div>
+          </div>
+
+          <!-- File chips -->
+          <div class="ui-files-grid">
+            <div class="ui-files-col">
+              <div class="ui-file-chip">
+                <span class="ui-file-ico">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 7l8 10M16 7L8 17"/></svg>
+                </span>
+                <span class="ui-file-name">Смета_Куракты_ТС.xlsx</span>
+                <span class="ui-file-size">2.4 МБ</span>
+              </div>
+            </div>
+            <div class="ui-files-col">
+              <div class="ui-file-chip">
+                <span class="ui-file-ico">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 7l8 10M16 7L8 17"/></svg>
+                </span>
+                <span class="ui-file-name">АВР_Апрель_2026_КС2-№7.xlsx</span>
+                <span class="ui-file-size">1.8 МБ</span>
+              </div>
+              <div class="ui-file-chip">
+                <span class="ui-file-ico">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                </span>
+                <span class="ui-file-name">АВР_Март_2026_КС2-№6.xlsx</span>
+                <span class="ui-file-size">2.1 МБ</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Settings -->
+          <div class="ui-settings">
+            <div>
+              <div class="ui-field-label">Имя файла</div>
+              <input class="ui-input" value="Накопитель_Куракты.xlsx" readonly />
+            </div>
+            <div>
+              <div class="ui-field-label">Папка назначения</div>
+              <input class="ui-input" value="C:/projects/output" readonly style="font-family:'JetBrains Mono', monospace;" />
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <button class="ui-cta">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 5.4L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.6-1.6z"/></svg>
+            Создать
+          </button>
+
+          <!-- Results -->
+          <div class="ui-results">
+            <div class="ui-results-head">
+              <span class="ui-results-ico">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-7"/></svg>
+              </span>
+              <span class="ui-results-title">Результаты сопоставления</span>
+            </div>
+            <div class="ui-summary">
+              <div class="ui-stat ok">
+                <div class="ui-stat-label">Совпадает</div>
+                <div class="ui-stat-val">142</div>
+              </div>
+              <div class="ui-stat alert">
+                <div class="ui-stat-label">Расхождения</div>
+                <div class="ui-stat-val">7</div>
+              </div>
+              <div class="ui-stat warn">
+                <div class="ui-stat-label">На проверке</div>
+                <div class="ui-stat-val">3</div>
+              </div>
+              <div class="ui-stat alert">
+                <div class="ui-stat-label">Сумма расх.</div>
+                <div class="ui-stat-val">₸ 2.34M</div>
+              </div>
+              <div class="ui-stat">
+                <div class="ui-stat-label">Позиций всего</div>
+                <div class="ui-stat-val">152</div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="container">
+    <div class="section-tag">03 · Процесс</div>
+    <h2 class="section-title">Четыре шага <em>от документа</em> до отчёта</h2>
+
+    <div class="how-grid">
+      <div class="how-step">
+        <div class="how-step-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 001 1h4M17 21H7a2 2 0 01-2-2V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2z"/></svg>
+        </div>
+        <h3>Загрузка АВР и сметы</h3>
+        <p>Загружаете АВР и смету в поддерживаемом табличном формате. Система готовит данные к автоматической сверке.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-step-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        </div>
+        <h3>Нормализация данных</h3>
+        <p>Система приводит позиции, объёмы, расценки и единицы измерения к единому виду для корректной сверки.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-step-icon">
+          <svg viewBox="0 0 24 24"><path d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-4-3v8m0 0l-4-4m4 4l4-4"/></svg>
+        </div>
+        <h3>Сопоставление позиций</h3>
+        <p>Fuzzy-matching с учётом особенностей записи. Находит совпадения даже при разных формулировках одной работы.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-step-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 17v-2a4 4 0 014-4h4M3 12l4-4-4-4m18 0v6a4 4 0 01-4 4H7"/></svg>
+        </div>
+        <h3>Отчёт о расхождениях</h3>
+        <p>Готовый Excel-отчёт с детализацией по каждой позиции. Видны все расхождения с указанием сумм и объёмов.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ДЕМО-ВИДЕО -->
+<section id="demo-video">
+  <div class="container">
+    <div class="section-tag">04 · Демонстрация</div>
+    <h2 class="section-title">Полное демо <em>за 4 минуты</em></h2>
+    <p class="section-lead">
+      Создание накопителя проекта, добавление актов выполненных работ и выгрузка отчёта о расхождениях со сметой — от загрузки документа до готового отчёта.
+    </p>
+
+    <div class="video-frame">
+      <span class="video-label">FULL DEMO · 04:12</span>
+      <div class="video-overlay">
+        <div class="play-button">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+      <span class="video-runtime">04:12</span>
+    </div>
+
+    <div class="video-captions">
+      <div>
+        <div class="video-caption-time">00:00 — 01:15</div>
+        <p class="video-caption-text">Создание накопителя проекта и загрузка сметы</p>
+      </div>
+      <div>
+        <div class="video-caption-time">01:15 — 02:50</div>
+        <p class="video-caption-text">Добавление актов выполненных работ</p>
+      </div>
+      <div>
+        <div class="video-caption-time">02:50 — 04:12</div>
+        <p class="video-caption-text">Выгрузка отчёта о расхождениях в Excel</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-tag">05 · Возможности</div>
+    <h2 class="section-title">Всё, что нужно для <em>профессиональной верификации</em></h2>
+    <p class="section-lead">
+      Возможности платформы покрывают основной цикл работы с актами — от сопоставления позиций до выгрузки финального отчёта.
+    </p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">MATCH</div>
+        <h3>Fuzzy-matching позиций</h3>
+        <p>Алгоритм находит соответствия даже при разных формулировках и опечатках в наименовании работ.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">EXPORT</div>
+        <h3>Выгрузка в Excel</h3>
+        <p>Формирование отчётов о расхождениях в формате, готовом к согласованию с заказчиком.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">TEAM</div>
+        <h3>Командная работа и аудит</h3>
+        <p>Несколько сметчиков на одном проекте, история изменений, журнал действий пользователей.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">SECURE</div>
+        <h3>On-premise развёртывание</h3>
+        <p>Установка в вашем контуре. Документы не покидают организацию — критично для госсектора.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="audience">
+  <div class="container">
+    <div class="section-tag">06 · Аудитория</div>
+    <h2 class="section-title">Кому <em>подходит</em></h2>
+
+    <div class="audience-grid">
+      <div class="audience-card">
+        <h3>Подрядным организациям</h3>
+        <p>Ускоряет подготовку и сверку АВР, снижает количество замечаний от заказчика и сокращает срок согласования актов.</p>
+      </div>
+      <div class="audience-card">
+        <h3>Заказчикам</h3>
+        <p>Прозрачный контроль выполнения работ. Каждый акт автоматически сверяется со сметой — экономия на сметчиках и аудите.</p>
+      </div>
+      <div class="audience-card">
+        <h3>Технадзору</h3>
+        <p>Инструмент для оперативной проверки актов. Все расхождения видны в одном отчёте с детализацией по позициям.</p>
+      </div>
+      <div class="audience-card">
+        <h3>Госсектору</h3>
+        <p>On-premise развёртывание в защищённом контуре, поддержка нормативной базы РК, журнал аудита для проверяющих органов.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="founder" id="founder">
+  <div class="container">
+    <div class="section-tag">08 · Кто стоит за продуктом</div>
+    <h2 class="section-title">Создан <em>инженером ПТО</em> — для инженеров ПТО</h2>
+
+    <div class="founder-layout">
+      <div class="founder-photo">
+        <span class="founder-stamp">PHOTO · 4:5</span>
+      </div>
+      <div>
+        <h3 class="founder-name">Досымов Танат Досымович</h3>
+        <div class="founder-role">ОСНОВАТЕЛЬ И ДИРЕКТОР · ТОО «DOSSYM SOLUTIONS»</div>
+
+        <ul class="founder-credentials">
+          <li>20 лет в строительной отрасли Казахстана — от инженера ПТО до технического директора. На руководящих позициях закрыл проектов суммарно более чем на 100 млрд ₸</li>
+          <li>Project Control Manager на проекте завода 3-го поколения по подготовке сырого газа на Тенгизе (BI Group): 7+ лет на бюджетировании, cost control и планировании строительства</li>
+          <li>Начальник ПТО на железной дороге Аркалык–Шубарколь (BI Group, консорциум): 214 км трассы, 110 км земляных работ, 114 труб, 8 мостов и путепроводов, 200+ км ЛЭП</li>
+          <li>Технический директор проектов АО «Астана-Теплотранзит» — реконструкция тепловых сетей в Астане. Эксперт по СН РК, ЭСН РК, КС-2/КС-3 и ресурсному методу</li>
+          <li>ЕНУ им. Л. Гумилёва (стандартизация, сертификация, метрология) · Финансы и кредит · MBA · Преподаватель зимней школы BI Group · Авторские права на AVR Верификатор зарегистрированы в НИИС РК</li>
+        </ul>
+
+        <blockquote class="founder-quote">
+          <p>«Идея AVR Верификатора родилась ещё в BI Group, когда мы с командой инженеров ПТО мечтали о программе, которая уберёт всю рутину и дублирующуюся работу. Свою первую автоматизацию я сделал в 2011 году в обычном Excel — для складского учёта на проекте „Западная Европа – Западный Китай". Тогда я увидел, как простой инструмент может за неделю заменить месяц ручного труда. AVR Верификатор — это та самая мечта инженера ПТО, доведённая до настоящего продукта».</p>
+          <cite>— Танат Досымов</cite>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-tag">09 · Стоимость</div>
+    <h2 class="section-title">Гибкие <em>модели поставки</em></h2>
+    <p class="section-lead">SaaS-подписка, on-premise лицензия или интеграция под ваш контур. Стоимость зависит от количества пользователей и формата развёртывания.</p>
+
+    <div class="pricing-card">
+      <h3>Получить расчёт под ваш проект</h3>
+      <p>Оставьте заявку — обсудим объём, формат поставки и подберём оптимальную модель сотрудничества.</p>
+      <button class="btn btn-primary" onclick="document.getElementById('cta').scrollIntoView()">
+        Запросить прайс
+        <span class="btn-arrow">→</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ROI КАЛЬКУЛЯТОР -->
+<section class="roi" id="roi">
+  <div class="container">
+    <div class="section-tag">10 · Калькулятор</div>
+    <h2 class="section-title">Сколько вы <em>теряете</em> на ручной сверке?</h2>
+    <p class="section-lead">Введите параметры вашего отдела ПТО — посчитаем, сколько денег и часов вы тратите на ручную сверку актов сейчас и сколько сможете сэкономить с AVR Верификатором.</p>
+
+    <div class="roi-layout">
+      <div class="roi-inputs">
+        <div class="roi-input-group">
+          <label class="roi-label" for="roi-acts">Сколько актов в месяц обрабатываете</label>
+          <div class="roi-help">Учитывайте все КС-2/КС-3 и АВР по всем проектам</div>
+          <div class="roi-input-wrap">
+            <input type="number" id="roi-acts" class="roi-input" value="20" min="1">
+            <span class="roi-input-suffix">шт / мес</span>
+          </div>
+        </div>
+
+        <div class="roi-input-group">
+          <label class="roi-label" for="roi-hours">Часов на сверку одного акта</label>
+          <div class="roi-help">Среднее время от получения акта до согласованного отчёта</div>
+          <div class="roi-input-wrap">
+            <input type="number" id="roi-hours" class="roi-input" value="8" min="0.5" step="0.5">
+            <span class="roi-input-suffix">часов</span>
+          </div>
+        </div>
+
+        <div class="roi-input-group">
+          <label class="roi-label" for="roi-rate">Стоимость часа сметчика</label>
+          <div class="roi-help">С учётом налогов, отпускных и накладных</div>
+          <div class="roi-input-wrap">
+            <input type="number" id="roi-rate" class="roi-input" value="3500" min="100" step="100">
+            <span class="roi-input-suffix">₸ / час</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="roi-results">
+        <div class="roi-results-tag">Ваш расчёт</div>
+        <div class="roi-result-line">
+          <div class="roi-result-label">Тратите сейчас в месяц</div>
+          <div class="roi-result-val" id="roi-current">₸ 560 000</div>
+        </div>
+        <div class="roi-result-line">
+          <div class="roi-result-label">Часов сметчика в месяц</div>
+          <div class="roi-result-val" id="roi-hours-out">160 ч</div>
+        </div>
+        <div class="roi-result-line">
+          <div class="roi-result-label">Экономия с AVR Верификатором (≈95%)</div>
+          <div class="roi-result-val savings" id="roi-savings">₸ 532 000</div>
+        </div>
+        <div class="roi-cta">
+          <button class="btn btn-primary" onclick="document.getElementById('cta').scrollIntoView()">
+            Получить персональный расчёт
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-tag">11 · Вопросы</div>
+    <h2 class="section-title">Частые <em>вопросы</em></h2>
+
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary class="faq-question">Где хранятся данные? Безопасно ли это?<span class="faq-toggle">+</span></summary>
+        <div class="faq-answer">Все данные остаются у вас. В on-premise варианте документы вообще не покидают периметр организации — приложение разворачивается в вашем контуре. В SaaS-варианте данные хранятся на защищённых серверах с шифрованием.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">Как осуществляется поддержка?<span class="faq-toggle">+</span></summary>
+        <div class="faq-answer">Если приложение не обработало документ или возникла ошибка — пишите нам в Telegram или WhatsApp. Отвечаем в рабочее время, разбираем каждый случай индивидуально.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">Как происходит развёртывание и установка?<span class="faq-toggle">+</span></summary>
+        <div class="faq-answer">В нашем Telegram-канале есть видео-инструкция по загрузке и установке приложения. Для on-premise варианта мы поможем с настройкой удалённо или приедем на объект — зависит от условий договора.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">Подойдёт ли решение под наш текущий процесс работы?<span class="faq-toggle">+</span></summary>
+        <div class="faq-answer">Платформа адаптируется под ваш формат работы. Мы поддерживаем все основные форматы казахстанских сметных программ и готовы доработать парсер под ваши специфические шаблоны актов.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">Нужно ли обучать сметчиков работе с системой?<span class="faq-toggle">+</span></summary>
+        <div class="faq-answer">Интерфейс рассчитан на инженеров ПТО — не на разработчиков. Базовый онбординг занимает один-два часа, плюс мы предоставляем видео-инструкции и документацию на русском языке.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" id="cta">
+  <div class="container">
+    <div class="section-tag">12 · Демо</div>
+    <h2>Готовы посмотреть, как это работает <em>у вас</em>?</h2>
+    <p>Оставьте заявку — покажем демо на ваших документах и подберём оптимальную модель поставки.</p>
+
+    <form class="demo-form" onsubmit="submitDemoRequest(event)">
+      <input type="text" name="name" placeholder="Ваше имя" required>
+      <div class="form-row">
+        <input type="text" name="company" placeholder="Компания">
+        <input type="tel" name="phone" placeholder="Телефон" required>
+      </div>
+      <input type="email" name="email" placeholder="Email" required>
+      <button type="submit">Запросить демо</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">AVR Верификатор</div>
+        <p class="footer-brand-sub">Платформа автоматической верификации актов выполненных работ для строительной отрасли Казахстана.</p>
+      </div>
+      <div>
+        <h4>Продукт</h4>
+        <ul>
+          <li><a href="#features">Функционал</a></li>
+          <li><a href="#how">Как работает</a></li>
+          <li><a href="#roi">Калькулятор</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Компания</h4>
+        <ul>
+          <li><a href="#founder">О нас</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Связь с нами</h4>
+        <ul>
+          <li><a href="https://t.me/Gumar321" target="_blank" rel="noopener">Telegram</a></li>
+          <li><a href="https://wa.me/77713222892" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="mailto:danikdtt">E-mail</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 ТОО «Dossym Solutions». Астана, Казахстан.</div>
+      <div>Авторские права зарегистрированы в НИИС РК</div>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY CTA -->
+<div class="sticky-cta" id="sticky-cta">
+  <div class="sticky-cta-text">
+    <strong>Сократите сверку актов с 4 дней до 12 минут</strong>
+    <span>Покажем демо на ваших документах · бесплатно</span>
+  </div>
+  <button onclick="openModal()">
+    Запросить демо
+    <span>→</span>
+  </button>
+</div>
+
+<!-- МОДАЛЬНЫЙ ПОПАП ЗАЯВКИ -->
+<div class="modal-overlay" id="demo-modal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" onclick="closeModal()" aria-label="Закрыть">×</button>
+
+    <div id="modal-form-state">
+      <div class="modal-tag">Запрос демо</div>
+      <h3 class="modal-title" id="modal-title">Покажем демо <em>на ваших документах</em></h3>
+      <p class="modal-subtitle">Свяжемся в течение 24 часов, обсудим задачи и проведём персональную демонстрацию.</p>
+
+      <form class="modal-form" onsubmit="submitDemoRequest(event)">
+        <input type="text" name="name" placeholder="Ваше имя" required>
+        <div class="modal-form-row">
+          <input type="text" name="company" placeholder="Компания">
+          <input type="tel" name="phone" placeholder="Телефон" required>
+        </div>
+        <input type="email" name="email" placeholder="Email" required>
+        <button type="submit">
+          Отправить заявку
+          <span>→</span>
+        </button>
+      </form>
+
+      <div class="modal-footer-note">
+        Нажимая кнопку, вы соглашаетесь с <a href="#">политикой конфиденциальности</a>.<br>
+        Или напишите напрямую: <a href="https://t.me/Gumar321" target="_blank" rel="noopener">Telegram</a> · <a href="https://wa.me/77713222892" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+
+    <div id="modal-success-state" class="modal-success" style="display: none;">
+      <div class="modal-success-icon">✓</div>
+      <h3>Заявка подготовлена</h3>
+      <p>Откроется Telegram.<br>Текст заявки скопирован — отправьте его в чат.</p>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+
+</body>
+</html>
